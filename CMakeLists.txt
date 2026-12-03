@@ -44,3 +44,11 @@ fetchcontent_declare(
     GIT_TAG           71a25ca36c084cbad1f872e812d6d97fbadfdb05 # 4.3.0
 )
 fetchcontent_makeavailable(gtsam)
+
+if(MSVC)
+  foreach(tgt IN ITEMS gtsam gtsam_unstable)
+    if(TARGET ${tgt})
+      set_target_properties(${tgt} PROPERTIES PREFIX "" IMPORT_PREFIX "")
+    endif()
+  endforeach()
+endif()
